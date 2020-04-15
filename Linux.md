@@ -1,3 +1,5 @@
+This page contains installation instructions for Linux based distributions as well as a list of [Known Issues](#known-issues).
+
 # Installation
 
 This section will guide you through the installation process of the Portmaster under Linux.
