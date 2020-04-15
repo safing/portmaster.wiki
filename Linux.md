@@ -1,6 +1,18 @@
 # Installation
 
+This section will guide you through the installation process of the Portmaster under Linux.
+At this time we only provide an installer for Debian based (.deb) systems. If you're running
+something else please check [Custom Installation](#custom-installation)
+
 ## Debian / Ubuntu
+
+Start by downloading the `.deb` install package from our Update Server: [portmaster-installer.deb](https://updates.safing.io/latest/linux_amd64/packages/portmaster-installer.deb).
+
+Once downloaded, you can either double click it and install it using the "Software Center" or use the commandline:
+
+```bash
+sudo dpkg -i ~/Downloads/portmaster-installer.deb
+```
 
 ## Custom Installation
 
