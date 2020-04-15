@@ -6,6 +6,23 @@ This section will guide you through the installation process of the Portmaster u
 At this time we only provide an installer for Ubuntu and Debian based (.deb) systems. If you're running
 something else please check [Custom Installation](#custom-installation)
 
+## ⚠️ Dependencies
+
+### Usage Dependencies
+
+- libnetfilter_queue
+  - debian/ubuntu:  `sudo apt-get install libnetfilter-queue1`
+  - fedora:         `sudo yum install libnetfilter_queue`
+  - arch:           `sudo pacman -S libnetfilter_queue`
+- [Network Manager](https://wiki.gnome.org/Projects/NetworkManager) (_optional_)
+
+### Build Dependencies
+
+- libnetfilter_queue development files
+  - debian/ubuntu:  `sudo apt-get install libnetfilter-queue-dev`
+  - fedora:         `?`
+  - arch:           `sudo pacman -S libnetfilter_queue`
+
 ## Ubuntu
 
 Start by downloading the `.deb` install package from our Update Server:
