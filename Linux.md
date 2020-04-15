@@ -7,7 +7,7 @@ something else please check [Custom Installation](#custom-installation)
 ## Debian / Ubuntu
 
 Start by downloading the `.deb` install package from our Update Server:
- - [portmaster-installer.deb](https://updates.safing.io/latest/linux_amd64/packages/portmaster-installer.deb).
+ - [portmaster-installer.deb](https://updates.safing.io/latest/linux_amd64/packages/portmaster-installer.deb)
 
 Once downloaded, you can either double click it and install it using the "Software Center" or use the commandline:
 
