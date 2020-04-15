@@ -3,10 +3,10 @@ This page contains installation instructions for Linux based distributions as we
 # Installation
 
 This section will guide you through the installation process of the Portmaster under Linux.
-At this time we only provide an installer for Debian based (.deb) systems. If you're running
+At this time we only provide an installer for Ubuntu and Debian based (.deb) systems. If you're running
 something else please check [Custom Installation](#custom-installation)
 
-## Debian / Ubuntu
+## Ubuntu
 
 Start by downloading the `.deb` install package from our Update Server:
  - [portmaster-installer.deb](https://updates.safing.io/latest/linux_amd64/packages/portmaster-installer.deb)
@@ -16,6 +16,22 @@ Once downloaded, you can either double click it and install it using the "Softwa
 ```bash
 sudo dpkg -i ~/Downloads/portmaster-installer.deb
 ```
+
+The above package contains a systemd service unit as well as two .desktop files for the user interface and notifier service.
+
+To start the Portmaster now, and after every boot, execute the following commands:
+```bash
+# Start the portmaster service daemon
+sudo systemctl start portmaster
+
+# Enable portmaster to start automatically
+sudo systemctl enable portmaster
+```
+
+Finally, you can start the Portmaster user interface using your application launcher (should be in the Applications > System category).
+
+> Note that the portmaster service downloads the user interface and notification service so you may need to wait
+a bit before starting the user interface.
 
 ## Custom Installation
 
@@ -36,7 +52,8 @@ In order to start portmaster, issue the following commands, each in a dedicated 
 sudo ./portmaster-control run core --data /var/lib/portmaster
 ```
 
-wait
+Since the portmaster service downloads the latest user-interface and notifier binaries you may
+need to wait a bit for continuing with the following commands.
 
 ```bash
 # Next we can launch the Portmaster user interface. You'll most likely
@@ -49,5 +66,7 @@ wait
 # send notifications and prompt you for decisions.
 ./portmaster-control run notifier --data /var/lib/portmaster
 ```
+
+Congrats! The portmaster should now be running on your system!
 
 # Known Issues
