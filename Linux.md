@@ -17,6 +17,13 @@ sudo dpkg -i ~/Downloads/portmaster-installer.deb
 
 ## Custom Installation
 
+Download the latest `portmaster-control` utility from [here](https://updates.safing.io/latest/linux_amd64/control/portmaster-control) and add it somewhere in your `$PATH`.
+
+```bash
+wget -O /tmp/portmaster-control https://updates.safing.io/latest/linux_amd64/control/portmaster-control
+sudo mv /tmp/portmaster-control /usr/local/bin/
+``
+
 Portmaster will store all it's configuration and binaries at a central place. Whenever you use the `portmaster-control` utility make sure to point it to the data directory. This can be done by either specifying `--data=/opt/portmaster` or by exporting the `PORTMASTER_DATA` environment variable.
 
 In order to start portmaster, issue the following commands, each in a dedicated terminal:
