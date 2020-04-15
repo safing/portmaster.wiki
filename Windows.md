@@ -9,5 +9,5 @@ Just run the executable with administrative privileges and it will take care of 
 
 **Notifications are not working on Windows 7 and 8**
 
-Microsoft added a notification service that supports actions with Windows 10 so Portmaster's notifications won't work on Windows 7 or 8. We are looking for alternatives and solutions and will push them as we found one.
-In the meanwhile, we recommend to not use the "ask" action as a default if you're running Windows 7 or 8. 
+Microsoft added a notification service that supports actions with Windows 10 so Portmaster's notifications won't work on Windows 7 or 8. We are looking for alternatives and solutions and will push them as we found them.
+In the meantime we recommend not to use the "ask" action as a default when running on Windows 7 or 8.
