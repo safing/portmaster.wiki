@@ -40,7 +40,7 @@ Download the latest `portmaster-control` utility from [here](https://updates.saf
 ```bash
 wget -O /tmp/portmaster-control https://updates.safing.io/latest/linux_amd64/control/portmaster-control
 sudo mv /tmp/portmaster-control /usr/local/bin/
-``
+```
 
 Portmaster will store all it's configuration and binaries at a central place. Whenever you use the `portmaster-control` utility make sure to point it to the data directory. This can be done by either specifying `--data=/opt/portmaster` or by exporting the `PORTMASTER_DATA` environment variable.
 
@@ -68,5 +68,34 @@ need to wait a bit for continuing with the following commands.
 ```
 
 Congrats! The portmaster should now be running on your system!
+
+### systemd
+
+In order to get portmaster to start automatically after a reboot you need to create a
+systemd service unit at `/etc/systemd/system/portmaster.service` with the following content:
+
+```plain
+[Unit]
+Description=Portmaster Application Firewall
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/portmaster-control run core --data=/var/lib/portmaster/
+# ExecStopPost is used to remove any iptables rules that may be left over
+# after a very unclean shutdown (like kill -9)
+ExecStopPost=/bin/sh -c "/sbin/iptables -F C17 || /bin/true; /sbin/iptables -t mangle -F C170 || /bin/true; /sbin/iptables -t mangle -F 171 || /bin/true;"
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Finally, reload the systemd daemon and enable/start the Portmaster:
+
+```bash
+sudo systemctl daemon-reload
+sudo systemctl enable --now portmaster
+```
+
+# Troubleshooting
 
 # Known Issues
