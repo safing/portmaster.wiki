@@ -114,6 +114,14 @@ sudo systemctl daemon-reload
 sudo systemctl enable --now portmaster
 ```
 
+## Network Ports
+
+The Portmaster uses the following ports:
+- ` 53 (UDP)` DNS server (local only)
+- `817 (TCP)` Portmaster API for integration with UI elements and other helpers (local only)
+
+Learn more about [why we chose these ports](https://docs.safing.io/docs/portmaster/os-integration.html).
+
 # Troubleshooting
 
 **How to know if it's running?**
