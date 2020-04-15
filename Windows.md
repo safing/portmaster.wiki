@@ -1,11 +1,27 @@
 # Installation
 
+## Usage Dependencies
+
+- Windows 7 (with update KB3033929) or up
+  - [KB3033929](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929) (a 2015 security update) is required for correctly verifying the driver signature
+- Windows Server 2016 systems must have secure boot disabled. (_clarification needed_)
+
+## Windows Installer
+
 The Portmaster works on Windows 7, 8 and 10 (64bit only) and can be easily installed using our installer:
  - [portmaster-installer.exe](https://updates.safing.io/latest/windows_amd64/packages/portmaster-installer.exe)
 
 Just run the executable with administrative privileges and it will take care of installing the Portmaster.
 
-# Known Issues
+## TCP/UDP Ports
+
+The Portmaster uses the following ports:
+- ` 53` DNS server (local only)
+- `817` Portmaster API for integration with UI elements and other helpers (local only)
+
+Learn more about [why we chose these ports](https://docs.safing.io/docs/portmaster/os-integration.html).
+
+## Known Issues
 
 **Notifications are not working on Windows 7 and 8**
 
