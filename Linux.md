@@ -110,7 +110,7 @@ systemctl status portmaster
 
 **Where to find Portmaster data and logs?**
 
-Both the .deb installer and the [Custom Installation](#custom-installation) instructions install portmaster related data to `/var/lib/portmaster`. Logs can be found under `/var/lib/portmaster/logs`. If portmaster is running as a systemd service the logs can also be viewed using:
+Both the .deb installer and the [Custom Installation](#custom-installation) instructions install Portmaster related data to `/var/lib/portmaster`. Logs can be found under `/var/lib/portmaster/logs`. If the Portmaster is running as a systemd service the logs can also be viewed using:
 
 ```bash
 journalctl -u portmaster
