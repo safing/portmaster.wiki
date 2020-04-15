@@ -13,11 +13,11 @@ The Portmaster works on Windows 7, 8 and 10 (64bit only) and can be easily insta
 
 Just run the executable with administrative privileges and it will take care of installing the Portmaster.
 
-## TCP/UDP Ports
+## Network Ports
 
 The Portmaster uses the following ports:
-- ` 53` DNS server (local only)
-- `817` Portmaster API for integration with UI elements and other helpers (local only)
+- ` 53` _(UDP)_ DNS server (local only)
+- `817` _(TCP)_ Portmaster API for integration with UI elements and other helpers (local only)
 
 Learn more about [why we chose these ports](https://docs.safing.io/docs/portmaster/os-integration.html).
 
