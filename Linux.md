@@ -11,7 +11,7 @@ something else please check [Custom Installation](#custom-installation)
 Start by downloading the `.deb` install package from our Update Server:
  - [portmaster-installer.deb](https://updates.safing.io/latest/linux_amd64/packages/portmaster-installer.deb)
 
-Once downloaded, you can either double click it and install it using the "Software Center" or use the commandline:
+Once downloaded, you can either double click and install it using the "Software Center" or use the commandline:
 
 ```bash
 sudo dpkg -i ~/Downloads/portmaster-installer.deb
@@ -20,6 +20,7 @@ sudo dpkg -i ~/Downloads/portmaster-installer.deb
 The above package contains a systemd service unit as well as two .desktop files for the user interface and notifier service.
 
 To start the Portmaster now, and after every boot, execute the following commands:
+
 ```bash
 # Start the portmaster service daemon
 sudo systemctl start portmaster
@@ -30,7 +31,7 @@ sudo systemctl enable portmaster
 
 Finally, you can start the Portmaster user interface using your application launcher (should be in the Applications > System category).
 
-> Note that the portmaster service downloads the user interface and notification service so you may need to wait
+> Note that the "portmaster service" downloads the user interface and notification service so you may need to wait
 a bit before starting the user interface.
 
 ## Custom Installation
@@ -42,9 +43,9 @@ wget -O /tmp/portmaster-control https://updates.safing.io/latest/linux_amd64/con
 sudo mv /tmp/portmaster-control /usr/local/bin/
 ```
 
-Portmaster will store all it's configuration and binaries at a central place. Whenever you use the `portmaster-control` utility make sure to point it to the data directory. This can be done by either specifying `--data=/opt/portmaster` or by exporting the `PORTMASTER_DATA` environment variable.
+The Portmaster will store all its configuration and binaries at a central place. Whenever you use the `portmaster-control` utility make sure to point it to the data directory. This can either be done by specifying `--data=/opt/portmaster` or by exporting the `PORTMASTER_DATA` environment variable.
 
-In order to start portmaster, issue the following commands, each in a dedicated terminal:
+In order to start the Portmaster issue the following commands, each in a dedicated terminal:
 
 ```bash
 # This will launch the actual portmaster service and configure some
@@ -52,8 +53,8 @@ In order to start portmaster, issue the following commands, each in a dedicated 
 sudo ./portmaster-control run core --data /var/lib/portmaster
 ```
 
-> Since the portmaster service downloads the latest user-interface and notifier binaries you may
-need to wait a bit for continuing with the following commands.
+> Since the "portmaster service" downloads the latest user-interface and notifier binaries you may
+need to wait a bit before continuing with the following commands.
 
 ```bash
 # Next we can launch the Portmaster user interface. You'll most likely
@@ -67,16 +68,16 @@ need to wait a bit for continuing with the following commands.
 ./portmaster-control run notifier --data /var/lib/portmaster
 ```
 
-Congrats! The portmaster should now be running on your system!
+Congrats! The Portmaster should now be running on your system!
 
 ### systemd
 
-In order to get portmaster to start automatically after a reboot you need to create a
+In order to get the Portmaster to start automatically after every reboot you need to create a
 systemd service unit at `/etc/systemd/system/portmaster.service` with the following content:
 
 ```plain
 [Unit]
-Description=Portmaster Application Firewall
+Description=Portmaster Privacy App
 
 [Service]
 Type=simple
@@ -100,14 +101,14 @@ sudo systemctl enable --now portmaster
 
 **How to know if it's running?**
 
-If portmaster is running as a systemd service the easiest way to find out if it's running
+If the Portmaster is running as a systemd service the easiest way to find out if it's running
 or not is using
 
 ```bash
 systemctl status portmaster
 ```
 
-**Where to find portmaster data and logs?**
+**Where to find Portmaster data and logs?**
 
 Both the .deb installer and the [Custom Installation](#custom-installation) instructions install portmaster related data to `/var/lib/portmaster`. Logs can be found under `/var/lib/portmaster/logs`. If portmaster is running as a systemd service the logs can also be viewed using:
 
@@ -119,15 +120,15 @@ journalctl -u portmaster
 
 > There are a lot of issues as we are in pre-alpha but this section tries to outline the most important ones
 
-As of now, portmaster has mainly be tested on Ubuntu and ArchLinux but should basically work on any Linux distribution.
+As of now, the Portmaster has mainly been tested on Ubuntu and ArchLinux but should basically work on any Linux distribution.
 
 **Notifications and prompts are not working reliably**
 
-We have experienced some problems with Portmasters notifications in Gnome and recommend to not use the `ask` action as a default in that case. The problem will likely occur with other desktop environments / notification daemons as well.
+We have experienced some problems with Portmaster's notifications in Gnome and recommend to not use the `ask` action as a default in that case. The problem will likely occur with other desktop environments / notification daemons as well.
 
-**No network connectivity after portmaster stops**
+**No network connectivity after the Portmaster stops**
 
-In case of an unclean shutdown the Portmaster sometimes fails to cleanup it's iptables ruleset and thus breaks networking. To work around that either use the systemd service unit included in the `.deb` installer or execute the following commands:
+In case of an unclean shutdown the Portmaster sometimes fails to cleanup its iptables ruleset and thus breaks networking. To work around that either use the systemd service unit included in the `.deb` installer or execute the following commands:
 
 ```bash
 /sbin/iptables -F C17 
