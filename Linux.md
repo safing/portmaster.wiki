@@ -1,4 +1,4 @@
-This page contains installation instructions for Linux based distributions as well as a list of [Known Issues](#known-issues).
+This page contains installation instructions for Linux based distributions as well as some [Troubleshooting](#troubleshooting) tips and a list of [Known Issues](#known-issues).
 
 # Installation
 
@@ -52,7 +52,7 @@ In order to start portmaster, issue the following commands, each in a dedicated 
 sudo ./portmaster-control run core --data /var/lib/portmaster
 ```
 
-Since the portmaster service downloads the latest user-interface and notifier binaries you may
+> Since the portmaster service downloads the latest user-interface and notifier binaries you may
 need to wait a bit for continuing with the following commands.
 
 ```bash
@@ -116,3 +116,19 @@ journalctl -u portmaster
 ```
 
 # Known Issues
+
+As of now, portmaster has mainly be tested on Ubuntu and ArchLinux but should basically work on any Linux distribution.
+
+**Notifications and prompts are not working reliably**
+
+We have experience some problems with the notification service with Gnome and recommend to not use the `ask` action as a default in that case. The problem will likely occur with other desktop environments / notification daemons as well.
+
+**No network connectivity after portmaster stops**
+
+In case of an unclean shutdown the Portmaster sometimes fails to cleanup it's iptables ruleset and thus breaks networking. To work around that either use the systemd service unit included in the `.deb` installer or execute the following commands:
+
+```bash
+/sbin/iptables -F C17 
+/sbin/iptables -t mangle -F C170 
+/sbin/iptables -t mangle -F 171"
+```
