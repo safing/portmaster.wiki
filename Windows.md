@@ -1,6 +1,6 @@
 # Installation
 
-The Portmaster works on both Windows 7, 8 and 10 (64bit only) and can be easily installed using our installer:
+The Portmaster works on Windows 7, 8 and 10 (64bit only) and can be easily installed using our installer:
  - [portmaster-installer.exe](https://updates.safing.io/latest/windows_amd64/packages/portmaster-installer.exe)
 
 Just run the executable with administrative privileges and it will take care of installing the Portmaster.
