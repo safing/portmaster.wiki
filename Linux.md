@@ -123,7 +123,7 @@ As of now, portmaster has mainly be tested on Ubuntu and ArchLinux but should ba
 
 **Notifications and prompts are not working reliably**
 
-We have experience some problems with the notification service with Gnome and recommend to not use the `ask` action as a default in that case. The problem will likely occur with other desktop environments / notification daemons as well.
+We have experienced some problems with Portmasters notifications in Gnome and recommend to not use the `ask` action as a default in that case. The problem will likely occur with other desktop environments / notification daemons as well.
 
 **No network connectivity after portmaster stops**
 
