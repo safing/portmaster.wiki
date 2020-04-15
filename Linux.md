@@ -98,4 +98,21 @@ sudo systemctl enable --now portmaster
 
 # Troubleshooting
 
+**How to know if it's running?**
+
+If portmaster is running as a systemd service the easiest way to find out if it's running
+or not is using
+
+```bash
+systemctl status portmaster
+```
+
+**Where to find portmaster data and logs?**
+
+Both the .deb installer and the [Custom Installation](#custom-installation) instructions install portmaster related data to `/var/lib/portmaster`. Logs can be found under `/var/lib/portmaster/logs`. If portmaster is running as a systemd service the logs can also be viewed using:
+
+```bash
+journalctl -u portmaster
+```
+
 # Known Issues
