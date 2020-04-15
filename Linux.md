@@ -117,6 +117,8 @@ journalctl -u portmaster
 
 # Known Issues
 
+> There are a lot of issues as we are in pre-alpha but this section tries to outline the most important ones
+
 As of now, portmaster has mainly be tested on Ubuntu and ArchLinux but should basically work on any Linux distribution.
 
 **Notifications and prompts are not working reliably**
