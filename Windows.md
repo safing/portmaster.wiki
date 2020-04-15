@@ -2,9 +2,10 @@
 
 ## ⚠️ Usage Dependencies
 
+- Windows 10 (any version)
+- Windows 8 (any version)
 - Windows 7 (with update KB3033929) or up
   - [KB3033929](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929) (a 2015 security update) is required for correctly verifying the driver signature
-- Windows Server 2016 systems must have secure boot disabled.
 
 ## Windows Installer
 
@@ -27,3 +28,7 @@ Learn more about [why we chose these ports](https://docs.safing.io/docs/portmast
 
 Microsoft added a notification service that supports actions with Windows 10 so Portmaster's notifications won't work on Windows 7 or 8. We are looking for alternatives and solutions and will push them as we found them.
 In the meantime we recommend not to use the "ask" action as a default when running on Windows 7 or 8.
+
+**Portmaster Core does not start at boot**
+
+The Portmaster Core system service is set to automatically start at boot. If this does not happen for some reason, you can check its status in the "Services" Desktop App. There, search for the Service "Portmaster Core" and inspect and start it as needed.
