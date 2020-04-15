@@ -1,6 +1,6 @@
 # Portmaster Wiki
 
-The Portmaster is a privacy app that at its core simply intercepts _all_ your network connections. Different modules with different privacy features are built on top of, which can all be enabled or disabled as desired:
+The Portmaster is a privacy app that at its core simply intercepts _all_ your network connections. Different modules with different privacy features are built on top of it, which can all be enabled or disabled as desired:
 
 ![portmaster modules](https://safing.io/assets/img/portmaster/modules.png)
 
