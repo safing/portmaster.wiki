@@ -1,6 +1,6 @@
 # Installation
 
-## Usage Dependencies
+## ⚠️ Usage Dependencies
 
 - Windows 7 (with update KB3033929) or up
   - [KB3033929](https://docs.microsoft.com/en-us/security-updates/SecurityAdvisories/2015/3033929) (a 2015 security update) is required for correctly verifying the driver signature
