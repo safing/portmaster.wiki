@@ -14,6 +14,8 @@ something else please check [Custom Installation](#custom-installation)
   - debian/ubuntu:  `sudo apt-get install libnetfilter-queue1`
   - fedora:         `sudo yum install libnetfilter_queue`
   - arch:           `sudo pacman -S libnetfilter_queue`
+- libappindicator-gtk3 (for notifier)
+  - This may already be installed, depending on your distro
 - [Network Manager](https://wiki.gnome.org/Projects/NetworkManager) (_optional_)
 
 ### Build Dependencies
