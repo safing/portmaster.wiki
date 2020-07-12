@@ -60,6 +60,7 @@ Download the latest `portmaster-control` utility from [here](https://updates.saf
 ```bash
 wget -O /tmp/portmaster-control https://updates.safing.io/latest/linux_amd64/control/portmaster-control
 sudo mv /tmp/portmaster-control /usr/local/bin/
+sudo chmod a+x /usr/local/bin/portmaster-control
 ```
 
 The Portmaster will store all its configuration and binaries at a central place. Whenever you use the `portmaster-control` utility make sure to point it to the data directory. This can either be done by specifying `--data=/opt/portmaster` or by exporting the `PORTMASTER_DATA` environment variable.
@@ -69,7 +70,7 @@ In order to start the Portmaster issue the following commands, each in a dedicat
 ```bash
 # This will launch the actual portmaster service and configure some
 # iptables rules to redirect traffic to the service.
-sudo ./portmaster-control run core --data /var/lib/portmaster
+sudo portmaster-control run core --data /var/lib/portmaster
 ```
 
 > Since the "portmaster service" downloads the latest user-interface and notifier binaries you may
@@ -78,13 +79,13 @@ need to wait a bit before continuing with the following commands.
 ```bash
 # Next we can launch the Portmaster user interface. You'll most likely
 # interact with the Portmaster through this application.
-./portmaster-control run app --data /var/lib/portmaster
+portmaster-control run app --data /var/lib/portmaster
 ```
 
 ```bash
 # On supported platforms, you can run the notifier service which will
 # send notifications and prompt you for decisions.
-./portmaster-control run notifier --data /var/lib/portmaster
+portmaster-control run notifier --data /var/lib/portmaster
 ```
 
 Congrats! The Portmaster should now be running on your system!
