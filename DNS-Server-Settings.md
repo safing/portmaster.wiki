@@ -2,24 +2,24 @@
 
 You can set the DNS server setting to a list of server that you would like to use. By default, only the first server in the list will be used, unless it fails or does not meet other configured requirements. Multiple entires are separated by a `,`.
 
-DNS Server are configured using an URL scheme, the format is: protocol://ip:port?parameter=value&parameter=value  
+DNS servers are configured using an URL scheme, the format is: protocol://ip:port?parameter=value&parameter=value  
 These are the possible values:
 
 - Protocols
   - `dot`: DNS-over-TLS (recommended)
-	- `dns`: plain DNS
-	- `tcp`: plain DNS over TCP
+  - `dns`: plain DNS
+  - `tcp`: plain DNS over TCP
 - IP
   - always use the IP address and _not_ the domain name!
 - Port
   - always add the port!
 - Parameters
-	- `name`: give your DNS Server a name that is used for messages and logs
+	- `name`: give your DNS server a name that is used for messages and logs
 	- `verify`: domain name to verify for "dot", required and only valid for "dot"
 	- `blockedif`: detect if the name server blocks a query, options:
 		- `empty`: server replies with NXDomain status, but without any other record in any section
 		- `refused`: server replies with Refused status
-		- `zeroip`: server replies with an IP address, but it is zero
+		- `zeroip`: server replies with an IP address, but it is zero (i.e. `0.0.0.0` for IPv4)
 
 #### Here are some common DNS Servers and their Portmaster configuration:
 
