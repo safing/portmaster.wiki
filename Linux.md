@@ -10,20 +10,43 @@ something else please check [Custom Installation](#custom-installation)
 
 ### Usage Dependencies
 
+The following dependencies are required to run the Portmaster:
+
 - libnetfilter_queue
-  - debian/ubuntu:  `sudo apt-get install libnetfilter-queue1`
-  - fedora:         `sudo yum install libnetfilter_queue`
-  - arch:           `sudo pacman -S libnetfilter_queue`
-- libappindicator-gtk3 (for notifier)
-  - This may already be installed, depending on your distro
+- libappindicator3
 - [Network Manager](https://wiki.gnome.org/Projects/NetworkManager) (_optional_)
+
+##### Debian/Ubuntu:
+
+```bash
+sudo apt install libnetfilter-queue1 libappindicator3-1
+```
+
+###### Ubuntu Notes
+Note that it may be required to enable the universe or multiverse repository sources on Ubuntu. See [here](https://help.ubuntu.com/community/Repositories/Ubuntu) for more information.
+
+To enable the multiverse and universe sources on Ubuntu 20.04, execute the following:
+
+```bash
+sudo add-apt-repository "dep http://us.archive.ubuntu.com/ubuntu/ focal universe multiverse"
+```
+
+##### Fedora:
+```bash
+sudo yum install libnetfilter_queue
+```
+
+##### ArchLinux:
+```bash
+sudo pacman -S libnetfilter_queue libappindicator-gtk3
+```
 
 ### Build Dependencies
 
-- libnetfilter_queue development files
-  - debian/ubuntu:  `sudo apt-get install libnetfilter-queue-dev`
-  - fedora:         `?`
-  - arch:           `sudo pacman -S libnetfilter_queue`
+When building the Portmaster from scratch the following packages are required:
+
+**Debian/Ubuntu:**  `libnetfilter-queue-dev`  
+**Arch:**           `libnetfilter_queue`
 
 ## Ubuntu
 
