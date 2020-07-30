@@ -116,7 +116,8 @@ Congrats! The Portmaster should now be running on your system!
 ### systemd
 
 In order to get the Portmaster to start automatically after every reboot you need to create a
-systemd service unit at `/etc/systemd/system/portmaster.service` with the following content:
+systemd service unit at `/etc/systemd/system/portmaster.service`.
+The following unit file works but excludes most the security relevant settings. For a more restricted version use this [portmaster.service](https://github.com/safing/portmaster-packaging/blob/master/linux/debian/portmaster.service) file.
 
 ```plain
 [Unit]
@@ -125,9 +126,9 @@ Description=Portmaster Privacy App
 [Service]
 Type=simple
 ExecStart=/usr/local/bin/portmaster-control run core --data=/var/lib/portmaster/
-# ExecStopPost is used to remove any iptables rules that may be left over
-# after a very unclean shutdown (like kill -9)
-ExecStopPost=/bin/sh -c "/sbin/iptables -F C17 || /bin/true; /sbin/iptables -t mangle -F C170 || /bin/true; /sbin/iptables -t mangle -F 171 || /bin/true;"
+ExecStopPost=-/sbin/iptables -F C17
+ExecStopPost=-/sbin/iptables -t mangle -F C170
+ExecStopPost=-/sbin/iptables -t mangle -F 171
 
 [Install]
 WantedBy=multi-user.target
