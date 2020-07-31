@@ -176,6 +176,29 @@ Learn more about [why we chose these ports](https://docs.safing.io/docs/portmast
 
 # Troubleshooting
 
+**How to change the loglevel (or add additional flags)?**
+
+Assuming you're using the `portmaster.service` file form our [portmaster-packaging](https://github.com/safing/portmaster-packaging) repository (which is the case if you used the Debian or Arch installer), create or edit the file `/etc/default/portmaster`.
+
+```bash
+# LOGLEVEL can be set to either trace, debug, info, warn or error.
+# Make sure to use a valid setting here (or delete the whole line).
+# Using an invalid or empty value will cause the portmaster service
+# to refuse starting.
+#
+LOGLEVEL=debug
+
+# If you want to add additional flags to the Portmaster,
+# add the to the following variable
+#
+# For example, to enable the experimental nfqueue backend
+# use:
+#
+#     PORTMASTER_ARGS="--experimental-nfqueue"
+#
+PORTMASTER_ARGS=""
+```
+
 **How to know if it's running?**
 
 If the Portmaster is running as a systemd service the easiest way to find out if it's running
@@ -208,7 +231,5 @@ We have experienced some problems with Portmaster's notifications in Gnome and r
 In case of an unclean shutdown the Portmaster sometimes fails to cleanup its iptables ruleset and thus breaks networking. To work around that either use the systemd service unit included in the `.deb` installer or execute the following commands:
 
 ```bash
-/sbin/iptables -F C17 
-/sbin/iptables -t mangle -F C170 
-/sbin/iptables -t mangle -F 171"
+sudo /var/lib/portmaster/portmaster-start recover-iptables
 ```
