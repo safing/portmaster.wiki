@@ -76,6 +76,31 @@ Finally, you can start the Portmaster user interface using your application laun
 > Note that the "portmaster service" downloads the user interface and notification service so you may need to wait
 a bit before starting the user interface.
 
+## Arch Linux
+
+For Arch users we provide a PKGBUILD file in the [portmaster-packaging](https://github.com/safing/portmaster-packaging) repository. It's not yet submitted to AUR as we want to collect some feedback first.
+
+To install the Portmaster using the PKGBUILD, follow these steps:
+
+```bash
+# Install build-dependencies, you can remove them later:
+sudo pacman -S imagemagick # required to convert the Portmaster logo to different resolutions
+
+# Install runtime dependencies:
+sudo pacman -S libnetfilter_queue webkit2gtk
+
+# Clone the repository
+git clone https://github.com/safing/portmaster-packaging
+
+# Enter the repo and build/install the package (it's under linux/)
+cd portmaster-packaging/linux
+makepkg -i
+
+# Start the Portmaster and enable autostart
+systemctl daemon-reload
+systemctl enable --now portmaster
+```
+
 ## Custom Installation
 
 Download the latest `portmaster-control` utility from [here](https://updates.safing.io/latest/linux_amd64/control/portmaster-control) and add it somewhere in your `$PATH`.
