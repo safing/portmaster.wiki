@@ -11,12 +11,18 @@ If you experience any issues with the Portmaster and some of the tips or steps b
 
 **Table of contents**
 
+- [Ensure dependencies are installed](#ensure-dependencies-are-installed)
 - [Changing the log level (or adding additional flags)](#changing-the-log-level-or-adding-additional-flags)
 - [Getting some logs](#getting-some-logs)
 - [Check if the Portmaster is running](#check-if-the-portmaster-is-running)
 - [Stopping the Portmaster](#stopping-the-portmaster)
 - [Debugging network issues](#debugging-network-issues)
 - [No network connectivity after the Portmaster stops](#no-network-connectivity-after-the-portmaster-stops)
+
+## Ensure dependencies are installed
+
+The Portmaster has a few runtime dependencies to other projects or libraries that it needs to correctly protect your system.
+Please make sure all of those dependencies are installed. See [Linux Dependencies](https://github.com/safing/portmaster/wiki/Linux#%EF%B8%8F-dependencies) for more information.
 
 ## Changing the log level (or adding additional flags)
 
