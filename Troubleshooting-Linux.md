@@ -1,11 +1,11 @@
 This guide will try to provide some troubleshooting tips for our fellow Portmaster Alpha users.
 
-:crown: First of all, **thank you for giving the Portmaster a try** and testing it!
+First off, **thank you for giving the Portmaster a try** and testing it!
 Without early adopters and testers it is hard to make a good product that actually meets our users requirements :1st_place_medal:.
 
-If you encounter any issue, please file an [issue on GitHub](https://github.com/safing/portmaster/issues/new/choose). We promise it's a simple process and doing it will greatly help us to mature the Portmaster :hammer:! If you don't feel confident in filing an issue you can also reach out to us on [:speech_balloon: r/safing](https://reddit.com/r/safing)  or write an email to :mailbox: support@safing.io . 
+If you encounter any issue, please [file an issue on GitHub](https://github.com/safing/portmaster/issues/new/choose). We promise it's a simple process and doing so will greatly help us mature the Portmaster :hammer:! If you do not feel confident in filing an issue you can also reach out to us on [:speech_balloon: r/safing](https://reddit.com/r/safing) or write an email to :mailbox: support@safing.io . 
 
-If you experience any issues with the Portmaster and some of the tips or steps below work out (or not), it would be great if you could mentioned that or even include the output [in your issue](https://github.com/safing/portmaster/issues/new/choose) as well.
+If you experience any issues with the Portmaster and some of the tips or steps below work out (or not), it would be great if you could mention that or even [include the output in your issue](https://github.com/safing/portmaster/issues/new/choose) as well.
 
 *This guide is currently work in progress*
 
@@ -22,11 +22,11 @@ If you experience any issues with the Portmaster and some of the tips or steps b
 ## Ensure dependencies are installed
 
 The Portmaster has a few runtime dependencies to other projects or libraries that it needs to correctly protect your system.
-Please make sure all of those dependencies are installed. See [Linux Dependencies](https://github.com/safing/portmaster/wiki/Linux#%EF%B8%8F-dependencies) for more information.
+Please make sure all of those dependencies are installed. [See Linux Dependencies](https://github.com/safing/portmaster/wiki/Linux#%EF%B8%8F-dependencies) for more information.
 
 ## Changing the log level (or adding additional flags)
 
-When debugging or troubleshooting issues it is always a good idea to increase the debug output by adjusting the loglevel. To do that, edit or create the file `/etc/default/portmaster` and place the following content there:
+When debugging or troubleshooting issues it is always a good idea to increase the debug output by adjusting the log level. To do that, edit or create the file `/etc/default/portmaster` and place the following content there:
 
 ```bash
 # LOGLEVEL can be set to either trace, debug, info, warn or error.
@@ -37,7 +37,7 @@ When debugging or troubleshooting issues it is always a good idea to increase th
 LOGLEVEL=debug
 
 # If you want to add additional flags to the Portmaster,
-# add the to the following variable
+# add the flags to the following variable
 #
 # For example, to enable the experimental nfqueue backend
 # use:
@@ -49,7 +49,7 @@ PORTMASTER_ARGS=""
 
 Afterwards you need to restart the portmaster service either by pressing restart in the User-Interface :tv: or by executing `systemctl restart portmaster`. 
 
-## Getting some logs
+## Accessing the Logs
 
 The Portmaster does a lot of logging and tracking down issues is much easier if you attach those files :mag:. Please make sure to **remove any information that you consider private** :feet:  (like Domain names or IP addresses) before sending them over.
 
@@ -73,13 +73,13 @@ You can check if the Portmaster system service is actually running or if it some
 systemctl status portmaster
 ```
 
-This should show something like `active (running) since <start-time>`. Please also check if the start time seems reasonable. If it seems strange try [getting some logs](#getting-some-logs).
+This should show something like `active (running) since <start-time>`. Please also check if the start time seems reasonable. If it seems strange try [getting some logs](#accessing-the-logs).
 
 ## Stopping the Portmaster
 
 If you encounter any issues you might want to (temporarily) stop the Portmaster. Due to [safing/portmaster-packaging#21](https://github.com/safing/portmaster-packaging/issues/21) and [safing/portmaster#149](https://github.com/safing/portmaster/issues/149) it might currently be a bit harder to actually stop the Portmaster on Linux.
 
-If you have an issues here we recommend to stop Portmaster by executing the following:
+If you run into any issues we recommend to stop Portmaster by executing the following:
 
 ```bash
 # This will stop the portmaster now
@@ -91,13 +91,13 @@ sudo systemctl disable portmaster
 
 ## Debugging network issues
 
-Due to the Portmaster being an Application Firewall it needs to deeply integrate with the networking stack of your operating system. That means that "no network connectivity" might be caused at different points during connection handling. The following steps will help you, and us, to figure out where the actual issue comes from :thinking:. Please include any output of the below commands in any related issues as it is very valuable in debugging your problem :beetle:!
+Due to the Portmaster being an Application Firewall it needs to deeply integrate with the networking stack of your operating system. That means that "no network connectivity" might be caused at different points during connection handling. The following steps will help you to figure out where the actual issue comes from :thinking:. Please include any output of the below commands in any related issues as it is very valuable in debugging your problem :beetle:!
 
-#### [1. Check if the Portmaster is actually started and running](#check-if-the-portmaster-is-running)
+#### [1. Check if the Portmaster is actually up and running](#check-if-the-portmaster-is-running)
 
 #### 2. Test direct network connectivity
 
-The Portmaster includes a local DNS resolver to provide it's monitoring and filtering capabilities. In order to track down the actual issue try by directly connecting to an IP address so this DNS resolver isn't used.
+The Portmaster includes a local DNS resolver to provide its monitoring and filtering capabilities. In order to track down the actual issue try by directly connecting to an IP address so this DNS resolver isn't used.
 
 ```bash
 ping 1.1.1.1
@@ -123,7 +123,7 @@ nslookup one.one.one.one
 
 ##  No network connectivity after the Portmaster stops
 
-In case of an unclean shutdown the Portmaster sometimes fails to cleanup its iptables ruleset and thus breaks networking. To work around that either use the systemd service unit included in the `.deb` installer or execute the following commands:
+In case of an unclean shutdown the Portmaster may sometimes fails to cleanup its iptables ruleset and thus breaks networking. To work around this either use the systemd service unit included in the `.deb` installer or execute the following commands:
 
 ```bash
 sudo /var/lib/portmaster/portmaster-start recover-iptables
