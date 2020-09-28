@@ -97,7 +97,8 @@ Due to the Portmaster being an Application Firewall it needs to deeply integrate
 
 #### 2. Test direct network connectivity
 
-The Portmaster includes a local DNS resolver to provide its monitoring and filtering capabilities. In order to track down the actual issue try by directly connecting to an IP address so this DNS resolver isn't used.
+The Portmaster includes a local DNS resolver to provide its monitoring and filtering capabilities. In order to track down the issue, 
+connect to an IP address without using any resolver. If this works the problem seems to be within the Portmaster's DNS resolver.
 
 ```bash
 ping 1.1.1.1
