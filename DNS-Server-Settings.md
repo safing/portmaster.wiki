@@ -53,14 +53,14 @@ dns://149.112.112.112:53?name=Quad9&blockedif=empty
 
 #### AdGuard (encrypted DNS, default flavor)
 ```
-dot://176.103.130.130:853?verify=dns.adguard.com&name=AdGuard&blockedif=zeroip
-dot://176.103.130.131:853?verify=dns.adguard.com&name=AdGuard&blockedif=zeroip
+dot://94.140.14.14:853?verify=dns.adguard.com&name=AdGuard&blockedif=zeroip
+dot://94.140.15.15:853?verify=dns.adguard.com&name=AdGuard&blockedif=zeroip
 ```
 
 #### AdGuard (plain DNS, default flavor)
 ```
-dns://176.103.130.130&name=AdGuard&blockedif=zeroip
-dns://176.103.130.131&name=AdGuard&blockedif=zeroip
+dns://94.140.14.14&name=AdGuard&blockedif=zeroip
+dns://94.140.15.15&name=AdGuard&blockedif=zeroip
 ```
 
 #### Foundation for Applied Privacy (encrypted DNS)
