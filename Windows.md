@@ -1,6 +1,8 @@
+🚨 This page moved to https://docs.safing.io/portmaster/install/windows
+
 # Installation
 
-## ⚠️ Usage Dependencies
+## Usage Dependencies
 
 - Windows 10 (any version)
 - Windows 8 (any version)
