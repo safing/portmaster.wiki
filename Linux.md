@@ -1,3 +1,5 @@
+🚨 This page moved to https://docs.safing.io/portmaster/install/linux
+
 This page contains installation instructions for Linux based distributions as well as some [Troubleshooting](#troubleshooting) tips and a list of [Known Issues](#known-issues).
 
 # Installation
@@ -6,7 +8,7 @@ This section will guide you through the installation process of the Portmaster u
 At this time we only provide an installer for Ubuntu and Debian based (.deb) systems. If you're running
 something else please check [Custom Installation](#custom-installation)
 
-## ⚠️ Dependencies
+## Dependencies
 
 ### Usage Dependencies
 
